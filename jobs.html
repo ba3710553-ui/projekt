@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerNexus | Job Engine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4F46E5; --primary-hover: #3730A3; --secondary-color: #10B981;
+            --dark-color: #1E293B; --light-bg: #F8FAFC; --border-color: #E2E8F0;
+        }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--light-bg); color: var(--dark-color); padding-top: 90px; display: flex; flex-direction: column; min-height: 100vh; }
+        .navbar { background-color: #ffffff !important; box-shadow: 0 4px 20px rgba(30, 41, 59, 0.12) !important; z-index: 99999 !important; position: fixed; top: 0; left: 0; width: 100%; }
+        .navbar-brand { font-weight: 700; color: var(--primary-color) !important; font-size: 1.5rem; }
+        .nav-link { font-weight: 500; margin: 0 10px; color: var(--dark-color) !important; }
+        .nav-link:hover, .nav-link.active { color: var(--primary-color) !important; }
+        .filter-sidebar { background: white; border-radius: 14px; padding: 25px; border: 1px solid var(--border-color); position: sticky; top: 120px; }
+        .job-card { background: #ffffff; border-radius: 12px; padding: 25px; margin-bottom: 20px; border: 1px solid var(--border-color); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .job-card::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px; background: var(--primary-color); transform: scaleY(0); transition: transform 0.3s ease; }
+        .job-card:hover { box-shadow: 0 12px 24px rgba(0,0,0,0.08); transform: translateX(4px); }
+        .job-card:hover::before { transform: scaleY(1); }
+        .job-type-badge { background-color: #EEF2FF; color: var(--primary-color); padding: 5px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; }
+        .company-logo-placeholder { width: 50px; height: 50px; border-radius: 10px; background: var(--light-bg); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary-color); border: 1px solid var(--border-color); }
+        .btn-bookmark.saved { color: white !important; background-color: #EF4444 !important; border-color: #EF4444 !important; }
+        footer { background: var(--dark-color); color: white; padding: 40px 0 20px; margin-top: auto; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg py-3">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-bolt me-2"></i>CareerNexus</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nexusContent"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="nexusContent">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="jobs.html">Job Engine</a></li>
+                    <li class="nav-item"><a class="nav-link" href="trscker.html">Application Tracker</a></li>
+                    <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="container my-5">
+        <div class="row mb-4 bg-white p-4 border rounded-3 shadow-sm g-2">
+            <div class="col-md-7">
+                <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="Keywords, job titles, technical tools...">
+            </div>
+            <div class="col-md-5">
+                <select id="locationFilter" class="form-select form-select-lg">
+                    <option value="">Global Locations</option>
+                    <option value="Remote">Remote Operations</option>
+                    <option value="New York">New York</option>
+                    <option value="London">London</option>
+                    <option value="Tokyo">Tokyo</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="filter-sidebar shadow-sm">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-sliders text-primary me-2"></i>Refine Parameters</h5>
+                    <hr>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-muted small uppercase">Engagement Schedule</label>
+                        <div class="form-check mb-2"><input class="form-check-input type-checkbox" type="checkbox" value="Full-Time" id="checkFT" checked><label class="form-check-label small" for="checkFT">Full-Time Positions</label></div>
+                        <div class="form-check mb-2"><input class="form-check-input type-checkbox" type="checkbox" value="Part-Time" id="checkPT" checked><label class="form-check-label small" for="checkPT">Part-Time Shifts</label></div>
+                        <div class="form-check mb-2"><input class="form-check-input type-checkbox" type="checkbox" value="Contract" id="checkCT" checked><label class="form-check-label small" for="checkCT">Contract / Consultation</label></div>
+                        <div class="form-check"><input class="form-check-input type-checkbox" type="checkbox" value="Freelance" id="checkFL" checked><label class="form-check-label small" for="checkFL">Freelance Modules</label></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted small">Experience Level Range</label>
+                        <select class="form-select form-select-sm" id="experienceLevel">
+                            <option value="all">All Seniority Metrics</option>
+                            <option value="entry">Entry/Junior Tier</option>
+                            <option value="mid">Mid-Weight Specialist</option>
+                            <option value="senior">Senior Executive / Lead</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary w-100 mt-3" onclick="resetAllFilters()">Reset All Parameters</button>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4 class="fw-bold m-0 text-dark">Live Matches Found</h4>
+                    <span class="badge bg-primary rounded-pill px-3 py-2" id="jobCountTracker">Calculating...</span>
+                </div>
+                <div id="jobsContainer" class="row g-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="applyModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 p-3 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header border-0 pb-0"><h5 class="fw-bold" id="applyModalTitle">Submit Application Profile</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body text-center py-4">
+                    <p class="text-muted mb-4" id="applyModalCompany"></p>
+                    <div class="text-success mb-3"><i class="fa-solid fa-circle-check" style="font-size: 4.5rem;"></i></div>
+                    <h3 class="fw-bold">Profile Successfully Sent!</h3>
+                    <button class="btn btn-primary w-100 rounded-pill mt-3 py-2 fw-bold" data-bs-dismiss="modal">Close Window</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer><div class="container text-center text-secondary small">&copy; 2026 CareerNexus. Engineered beautifully.</div></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const jobDatabase = [
+            { id: 1, title: "Senior Software Engineer", company: "TechNova", location: "Remote", type: "Full-Time", salary: "$120k - $150k", icon: "T" },
+            { id: 2, title: "Registered Nurse (ICU)", company: "City General Hospital", location: "New York", type: "Full-Time", salary: "$85k - $105k", icon: "C" },
+            { id: 3, title: "Art Director / Illustrator", company: "Creative Minds Studio", location: "London", type: "Contract", salary: "£60k - £80k", icon: "C" },
+            { id: 4, title: "Financial Risk Analyst", company: "Apex Capital", location: "Tokyo", type: "Full-Time", salary: "¥8M - ¥12M", icon: "A" },
+            { id: 5, title: "Head Executive Chef", company: "Bistro En Blanc", location: "Paris", type: "Full-Time", salary: "€50k - €70k", icon: "B" },
+            { id: 6, title: "Lead Data Scientist", company: "Quantum Analytics", location: "Remote", type: "Full-Time", salary: "$130k - $160k", icon: "Q" },
+            { id: 7, title: "Mathematics Educator", company: "Lincoln High School", location: "Chicago", type: "Full-Time", salary: "$55k - $75k", icon: "L" },
+            { id: 8, title: "Master Industrial Electrician", company: "Volt Services Inc", location: "Houston", type: "Full-Time", salary: "$70k - $90k", icon: "V" },
+            { id: 9, title: "Growth Optimization Specialist", company: "GrowthHackers", location: "London", type: "Freelance", salary: "£45k - £65k", icon: "G" },
+            { id: 10, title: "Retail Area Manager", company: "Urban Apparel", location: "New York", type: "Full-Time", salary: "$60k - $80k", icon: "U" }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('jobsContainer');
+            const searchInput = document.getElementById('searchInput');
+            const locationFilter = document.getElementById('locationFilter');
+            const checkboxes = document.querySelectorAll('.type-checkbox');
+
+            function renderJobs() {
+                container.innerHTML = '';
+                const query = searchInput.value.toLowerCase();
+                const loc = locationFilter.value.toLowerCase();
+                let selectedTypes = [];
+                checkboxes.forEach(cb => { if(cb.checked) selectedTypes.push(cb.value); });
+
+                const filtered = jobDatabase.filter(job => {
+                    const matchText = job.title.toLowerCase().includes(query) || job.company.toLowerCase().includes(query);
+                    const matchLoc = loc === "" || job.location.toLowerCase().includes(loc);
+                    const matchType = selectedTypes.includes(job.type);
+                    return matchText && matchLoc && matchType;
+                });
+
+                document.getElementById('jobCountTracker').textContent = `${filtered.length} Jobs Active`;
+
+                filtered.forEach((job, idx) => {
+                    const col = document.createElement('div'); col.className = 'col-md-12';
+                    col.style.animation = `slideUp 0.3s ease-out ${idx * 0.02}s both`;
+                    col.innerHTML = `
+                        <div class="job-card d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="company-logo-placeholder shadow-sm">${job.icon}</div>
+                                <div><h5 class="fw-bold mb-1">${job.title}</h5><span class="text-muted small">${job.company}</span></div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="job-type-badge">${job.location}</span>
+                                <span class="job-type-badge">${job.type}</span>
+                                <span class="job-type-badge bg-light text-dark border">${job.salary}</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary border-0 text-muted fs-5 btn-bookmark" onclick="toggleBookmark(this)"><i class="fa-regular fa-bookmark"></i></button>
+                                <button class="btn btn-primary px-4 fw-bold" onclick="openApplyModal('${job.title}', '${job.company}')">Apply</button>
+                            </div>
+                        </div>`;
+                    container.appendChild(col);
+                });
+            }
+
+            searchInput.addEventListener('input', renderJobs);
+            locationFilter.addEventListener('change', renderJobs);
+            checkboxes.forEach(box => box.addEventListener('change', renderJobs));
+            window.resetAllFilters = function() {
+                searchInput.value = ''; locationFilter.value = ''; checkboxes.forEach(cb => cb.checked = true); renderJobs();
+            };
+            renderJobs();
+        });
+
+        function toggleBookmark(btn) { btn.classList.toggle('saved'); }
+        function openApplyModal(title, company) {
+            document.getElementById('applyModalTitle').textContent = `Apply for ${title}`;
+            document.getElementById('applyModalCompany').textContent = `at ${company}`;
+            new bootstrap.Modal(document.getElementById('applyModal')).show();
+        }
+    </script>
+</body>
+</html>
